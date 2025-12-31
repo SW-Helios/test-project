@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 스케줄 표</title>
+    <style>
+        /* 전체 페이지 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* body: 페이지 전체를 감싸는 컨테이너 */
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* 스케줄 표 전체를 감싸는 컨테이너 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* 헤더 부분: 제목이 들어가는 영역 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 스케줄 아이템들이 들어가는 영역 */
+        .schedule-list {
+            padding: 20px;
+        }
+
+        /* 개별 스케줄 항목 */
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        /* 마우스를 올렸을 때 효과 */
+        .schedule-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 시간 표시 부분 */
+        .time {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+            margin-right: 20px;
+        }
+
+        /* 스케줄 내용 부분 */
+        .task {
+            flex: 1;
+        }
+
+        .task h3 {
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .task p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* 중요도를 나타내는 뱃지 */
+        .priority {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* 중요도 높음 */
+        .priority.high {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        /* 중요도 보통 */
+        .priority.medium {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        /* 중요도 낮음 */
+        .priority.low {
+            background: #c6f6d5;
+            color: #2f855a;
+        }
+
+        /* 새 스케줄 추가 버튼 */
+        .add-button {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: calc(100% - 40px);
+        }
+
+        .add-button:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더: 스케줄 표의 제목 부분 -->
+        <div class="header">
+            <h1>📅 오늘의 스케줄</h1>
+            <p id="current-date">2024년 1월 1일</p>
+        </div>
+
+        <!-- 스케줄 목록이 표시되는 영역 -->
+        <div class="schedule-list" id="scheduleList">
+            <!-- 스케줄 항목 1 -->
+            <div class="schedule-item">
+                <div class="time">09:00</div>
+                <div class="task">
+                    <h3>아침 운동</h3>
+                    <p>공원에서 조깅 30분</p>
+                </div>
+                <span class="priority medium">보통</span>
+            </div>
+
+            <!-- 스케줄 항목 2 -->
+            <div class="schedule-item">
+                <div class="time">10:00</div>
+                <div class="task">
+                    <h3>프로그래밍 공부</h3>
+                    <p>JavaScript 기초 강의 듣기</p>
+                </div>
+                <span class="priority high">중요</span>
+            </div>
+
+            <!-- 스케줄 항목 3 -->
+            <div class="schedule-item">
+                <div class="time">12:00</div>
+                <div class="task">
+                    <h3>점심 식사</h3>
+                    <p>친구들과 약속</p>
+                </div>
+                <span class="priority medium">보통</span>
+            </div>
+
+            <!-- 스케줄 항목 4 -->
+            <div class="schedule-item">
+                <div class="time">14:00</div>
+                <div class="task">
+                    <h3>프로젝트 작업</h3>
+                    <p>웹사이트 디자인 수정하기</p>
+                </div>
+                <span class="priority high">중요</span>
+            </div>
+
+            <!-- 스케줄 항목 5 -->
+            <div class="schedule-item">
+                <div class="time">18:00</div>
+                <div class="task">
+                    <h3>저녁 산책</h3>
+                    <p>근처 공원 한 바퀴</p>
+                </div>
+                <span class="priority low">여유</span>
+            </div>
+        </div>
+
+        <!-- 새 스케줄 추가 버튼 -->
+        <button class="add-button" onclick="addSchedule()">➕ 새 스케줄 추가하기</button>
+    </div>
+
+    <script>
+        // 현재 날짜를 한글로 표시하는 함수
+        function updateDate() {
+            const today = new Date(); // 오늘 날짜를 가져옵니다
+            const year = today.getFullYear(); // 년도
+            const month = today.getMonth() + 1; // 월 (0부터 시작하므로 +1)
+            const date = today.getDate(); // 일
+
+            // 요일 배열 (0=일요일, 1=월요일, ...)
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            const dayName = days[today.getDay()];
+
+            // 날짜를 화면에 표시
+            document.getElementById('current-date').textContent =
+                `${year}년 ${month}월 ${date}일 ${dayName}요일`;
+        }
+
+        // 새 스케줄을 추가하는 함수 (간단한 예제)
+        function addSchedule() {
+            // 사용자에게 시간을 입력받습니다
+            const time = prompt('시간을 입력하세요 (예: 15:00)');
+            if (!time) return; // 취소하면 함수 종료
+
+            // 사용자에게 할 일을 입력받습니다
+            const task = prompt('할 일을 입력하세요');
+            if (!task) return; // 취소하면 함수 종료
+
+            // 새로운 스케줄 항목을 만듭니다
+            const scheduleList = document.getElementById('scheduleList');
+            const newItem = document.createElement('div');
+            newItem.className = 'schedule-item';
+
+            // HTML 내용을 채웁니다
+            newItem.innerHTML = `
+                <div class="time">${time}</div>
+                <div class="task">
+                    <h3>${task}</h3>
+                    <p>새로 추가된 일정</p>
+                </div>
+                <span class="priority medium">보통</span>
+            `;
+
+            // 스케줄 목록에 추가합니다
+            scheduleList.appendChild(newItem);
+        }
+
+        // 페이지가 로드되면 날짜를 업데이트합니다
+        updateDate();
+    </script>
+</body>
+</html>
