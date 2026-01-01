@@ -3,19 +3,19 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { useMounted } from "@/lib/hooks/use-mounted";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
-  // 마운트 후에만 렌더링 (하이드레이션 불일치 방지)
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
+  // 마운트 전 placeholder 버튼 반환 (CLS 방지)
   if (!mounted) {
-    return null;
+    return (
+      <Button variant="outline" size="icon" disabled aria-label="테마 로딩 중">
+        <Sun className="h-[1.2rem] w-[1.2rem]" />
+      </Button>
+    );
   }
 
   return (
